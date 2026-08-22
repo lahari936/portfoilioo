@@ -8,7 +8,7 @@ export const profile = {
   tagline: 'AI/ML Engineer & Builder — B.Tech CSE (AI & ML), BVRIT',
   shortBio: 'I build multi-agent AI systems and ship them on real cloud infrastructure.',
   // NOTE: change this in one place and keep server/.env CONTACT_TO in sync.
-  email: 'lahariraprthi1@gmail.com',
+  email: 'lahariraparthi1@gmail.com',
   phone: '+91 9059670363',
   phoneHref: 'tel:+919059670363',
   github: 'https://github.com/lahari936',
