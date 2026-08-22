@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Sticky nav is 72px tall — offset anchor targets so headings are not hidden. */
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    @apply bg-cream font-body text-plum antialiased;
+    overflow-x: hidden;
+  }
+
+  /* The custom cursor replaces the native one on precise pointers only. */
+  @media (hover: hover) and (pointer: fine) {
+    body,
+    a,
+    button {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    background-color: #ffd6e8;
+    color: #4a1942;
+  }
+
+  /* Soft blush scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #fff8f3;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#ff9ec4, #e6d7ff);
+    border-radius: 999px;
+    border: 2px solid #fff8f3;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff9ec4;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card with a light pink tint. */
+  .glass {
+    @apply rounded-blob border border-white/60 bg-white/55 shadow-petal backdrop-blur-xl;
+    background-image: linear-gradient(
+      135deg,
+      rgba(255, 214, 232, 0.42) 0%,
+      rgba(255, 255, 255, 0.55) 45%,
+      rgba(230, 215, 255, 0.38) 100%
+    );
+  }
+
+  .glass-soft {
+    @apply rounded-blob border border-white/50 bg-white/40 backdrop-blur-md;
+  }
+
+  /* Gradient text used for names and section headings. */
+  .text-gradient {
+    @apply bg-gradient-petal bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/70 bg-white/70 px-3 py-1 text-xs font-medium tracking-wide text-plum/80 shadow-[0_4px_12px_-6px_rgba(255,158,196,0.7)];
+  }
+
+  .section-pad {
+    @apply mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 md:py-28;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Organic blob mask used for decorative background shapes. */
+  .blob-shape {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  }
+}
+
+/* Accessibility: honour the OS "reduce motion" setting by flattening every
+   CSS animation and transition. JS-driven Framer Motion animations are
+   disabled separately via the useReducedMotion hook. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

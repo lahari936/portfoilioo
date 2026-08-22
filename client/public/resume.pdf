@@ -1,0 +1,65 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3044 >>
+stream
+BT /F2 24 Tf 0.29 0.10 0.26 rg 56 770 Td (LAHARI) Tj ET
+BT /F1 9.5 Tf 0.45 0.25 0.42 rg 56 756 Td (AI/ML Engineer & Builder  |  B.Tech CSE \(AI & ML\), BVRIT) Tj ET
+BT /F1 9.5 Tf 0.45 0.25 0.42 rg 56 742 Td (lahariraprthi1@gmail.com  |  +91 9059670363  |  github.com/lahari936) Tj ET
+BT /F2 12 Tf 0.85 0.42 0.62 rg 56 716 Td (EDUCATION) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 703 Td (B.Tech, Computer Science & Engineering \(AI & ML\) - BVRIT Narsapur. CGPA 9.01.) Tj ET
+BT /F2 12 Tf 0.85 0.42 0.62 rg 56 677 Td (EXPERIENCE) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 663 Td (AI Developer Intern - Forage AI \(Present\)) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 650 Td (Build multi-agent systems on the Omnigen platform.) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 637 Td (Full AWS infrastructure ownership: S3, Lambda, EC2, ECS, RDS/PostgreSQL, Kubernetes.) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 623 Td (Student Campus Ambassador - Google Gemini \(Present\)) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 609 Td (Computer Vision Intern - Chitralai) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 596 Td (Face detection benchmarking for event photography workloads.) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 582 Td (Machine Learning Intern - Infosys Springboard) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 569 Td (Cryptocurrency volatility and risk analysis.) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 555 Td (Flutter Developer Intern \(Paid\) - RGES India) Tj ET
+BT /F2 12 Tf 0.85 0.42 0.62 rg 56 529 Td (PROJECTS) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 515 Td (Citralai - RetinaFace + ArcFace + DBSCAN + Qdrant face retrieval pipeline.) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 501 Td (LexVaultAI - multimodal legal evidence platform \(FastAPI, Celery, Redis, pgvector\).) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 487 Td (Financial Agreement Extraction - AWS Step Functions extraction pipeline.) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 473 Td (TinyWorld-Nav - DINOv2 / Depth Anything V2 / VGGT distilled into TinyViT.) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 459 Td (Sentinel Swarm & Project Saksham - GFF 2026 \(SBI\) hackathon agents.) Tj ET
+BT /F2 10 Tf 0.29 0.10 0.26 rg 56 445 Td (PilgrimAI - crowd intelligence MVP.  Accsonify - Whisper + SVM accent detection.) Tj ET
+BT /F2 12 Tf 0.85 0.42 0.62 rg 56 419 Td (SKILLS) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 406 Td (AI/ML: ML, LLMs, multi-agent systems, knowledge distillation, computer vision.) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 393 Td (Cloud: S3, Lambda, EC2, ECS, RDS/PostgreSQL, Kubernetes, Step Functions.) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 380 Td (Web: React, Node.js, Flutter.  Other: competitive programming, prompt engineering.) Tj ET
+BT /F2 12 Tf 0.85 0.42 0.62 rg 56 354 Td (ACHIEVEMENTS) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 341 Td (NPTEL Elite - Neural Networks for CV & NLP \(IIT Guwahati\).) Tj ET
+BT /F1 9.5 Tf 0.30 0.20 0.30 rg 56 328 Td (200-day consistent LeetCode streak.  GSoC 2027 preparation \(Project Mesa\).) Tj ET
+0.996 0.62 0.77 RG 1.5 w 56 776 m 539 776 l S
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003346 00000 n 
+0000003416 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3491
+%%EOF
