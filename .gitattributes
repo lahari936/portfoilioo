@@ -1,0 +1,8 @@
+# Normalise text line endings, but never touch binary assets.
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
