@@ -6,3 +6,6 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.jpeg binary
+*.gif binary
+*.webp binary

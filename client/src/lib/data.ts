@@ -15,7 +15,10 @@ export const profile = {
   githubHandle: 'github.com/lahari936',
   // TODO: replace with the real LinkedIn profile URL.
   linkedin: 'https://www.linkedin.com/in/lahari-raaparthi/',
-  resumeUrl: '/resume.pdf',
+  // Hosted resume (Google Docs). External link, so it opens in a new tab
+  // rather than using the download attribute, which only works same-origin.
+  resumeUrl:
+    'https://docs.google.com/document/d/1coMMVOfYLhGC9FIBMS7hrsdWdlsYF4sy/edit?usp=sharing&ouid=114871330547321330775&rtpof=true&sd=true',
   location: 'Hyderabad, India',
 } as const;
 
@@ -24,6 +27,25 @@ export const typedPhrases = [
   'AI/ML Engineer',
   'Multi-Agent Systems Builder',
   'GenAI Explorer',
+];
+
+/** Three headline numbers shown under the hero CTAs. */
+export const heroStats = [
+  { label: 'CGPA', value: '9.01' },
+  { label: 'Projects', value: '7+' },
+  { label: 'LeetCode', value: '200d' },
+];
+
+/** Keyword strip that scrolls slowly along the bottom of the hero. */
+export const marqueeItems = [
+  'Multi-Agent Systems',
+  'Large Language Models',
+  'Computer Vision',
+  'AWS Infrastructure',
+  'Knowledge Distillation',
+  'Kubernetes',
+  'Prompt Engineering',
+  'Vector Retrieval',
 ];
 
 export const navLinks = [

@@ -96,25 +96,20 @@ export function Sparkle({
 }
 
 /**
- * Wavy SVG divider between sections. The wave path is drawn twice side by
- * side and translated forever, which reads as a slow, endless swell.
+ * Section divider: a slow, very low-contrast wave over the page background.
+ *
+ * Kept deliberately faint - at full opacity a wave shape reads as a template.
+ * The point is a soft seam between sections, not a decoration in its own right.
  */
-export function WaveDivider({
-  flip = false,
-  from = '#FFF8F3',
-  to = '#FFD6E8',
-}: {
-  flip?: boolean;
-  from?: string;
-  to?: string;
-}) {
+export function WaveDivider({ flip = false }: { flip?: boolean }) {
+  const gradientId = flip ? 'waveFlip' : 'wave';
+
   return (
     <div
       aria-hidden
-      className={`pointer-events-none relative h-20 w-full overflow-hidden sm:h-28 ${
+      className={`pointer-events-none relative h-16 w-full overflow-hidden bg-cream sm:h-24 ${
         flip ? 'rotate-180' : ''
       }`}
-      style={{ background: from }}
     >
       <svg
         className="absolute inset-0 h-full w-[200%] animate-wave"
@@ -122,17 +117,20 @@ export function WaveDivider({
         preserveAspectRatio="none"
       >
         <defs>
-          <linearGradient id={`waveGrad-${to.replace('#', '')}`} x1="0" x2="1">
-            <stop offset="0%" stopColor={to} stopOpacity="0.9" />
-            <stop offset="50%" stopColor="#E6D7FF" stopOpacity="0.85" />
-            <stop offset="100%" stopColor={to} stopOpacity="0.9" />
+          <linearGradient id={gradientId} x1="0" x2="1">
+            <stop offset="0%" stopColor="#FFD6E8" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#E6D7FF" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#F6DCDD" stopOpacity="0.55" />
           </linearGradient>
         </defs>
         <path
-          fill={`url(#waveGrad-${to.replace('#', '')})`}
+          fill={`url(#${gradientId})`}
           d="M0 60c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0 240-40 360 0 240 40 360 0 240-40 360 0 240 40 360 0v60H0Z"
         />
       </svg>
+
+      {/* Hairline that keeps the seam crisp where the wave fades out. */}
+      <span className="absolute inset-x-0 bottom-0 h-px bg-hairline" />
     </div>
   );
 }

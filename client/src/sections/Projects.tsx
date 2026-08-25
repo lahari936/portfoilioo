@@ -19,14 +19,14 @@ export default function Projects() {
 
       <div className="section-pad relative z-10">
         <SectionHeading
-          eyebrow="Projects"
-          title="Things I have built"
-          subtitle="Research prototypes that grew up, and production systems that started as research."
+          eyebrow="Selected Work"
+          title="Things worth showing"
+          subtitle="Research prototypes that grew up, and production systems that started as research. Hover any card for the full architecture."
         />
 
         <RevealGroup className="grid gap-6 md:grid-cols-2 xl:grid-cols-3" stagger={0.1}>
-          {projects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
+          {projects.map((project, i) => (
+            <ProjectCard key={project.title} project={project} index={i} />
           ))}
         </RevealGroup>
       </div>

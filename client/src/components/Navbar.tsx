@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Sparkles } from 'lucide-react';
 import { navLinks, profile } from '../lib/data';
 import { useScrollSpy, useScrolledPast } from '../hooks/useScrollSpy';
@@ -16,8 +16,18 @@ export default function Navbar() {
   const scrolled = useScrolledPast(40);
   const activeId = useScrollSpy(SECTION_IDS);
 
+  // Reading-progress bar pinned to the very top of the viewport.
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
+
   return (
     <>
+      <motion.div
+        aria-hidden
+        style={{ scaleX: progress }}
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-petal"
+      />
+
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -34,9 +44,9 @@ export default function Navbar() {
         >
           <a
             href="#home"
-            className="group flex items-center gap-2 font-display text-lg font-semibold tracking-[0.2em] text-plum"
+            className="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-editorial text-plum"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-petal text-plum shadow-petal">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-petal font-display text-lg text-plum shadow-petal">
               L
             </span>
             <span className="hidden sm:inline">Lahari</span>
@@ -54,7 +64,7 @@ export default function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className={`relative rounded-full px-4 py-2 font-body text-sm font-medium transition-colors ${
+                    className={`relative rounded-full px-3.5 py-2 font-body text-[13px] font-medium transition-colors ${
                       isActive ? 'text-plum' : 'text-plum/60 hover:text-plum'
                     }`}
                   >
@@ -74,8 +84,9 @@ export default function Navbar() {
 
           <a
             href={profile.resumeUrl}
-            download
-            className="hidden rounded-full bg-gradient-petal bg-[length:200%_auto] px-5 py-2 font-body text-sm font-semibold text-plum shadow-petal transition-all duration-500 hover:bg-[position:right_center] hover:shadow-petalLg md:inline-block"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="hidden rounded-full bg-gradient-petal bg-[length:200%_auto] px-5 py-2 font-body text-[13px] font-semibold tracking-wide text-plum shadow-petal transition-all duration-500 hover:bg-[position:right_center] hover:shadow-petalLg md:inline-block"
           >
             Resume
           </a>
@@ -152,10 +163,11 @@ export default function Navbar() {
 
               <a
                 href={profile.resumeUrl}
-                download
+                target="_blank"
+                rel="noreferrer noopener"
                 className="mt-4 rounded-full bg-gradient-petal px-5 py-3 text-center font-body text-sm font-semibold text-plum shadow-petal"
               >
-                Download Resume
+                View Resume
               </a>
             </motion.aside>
           </>

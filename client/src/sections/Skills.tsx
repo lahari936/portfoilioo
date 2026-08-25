@@ -34,6 +34,7 @@ export default function Skills() {
         <SectionHeading
           eyebrow="Skills"
           title="What I work with"
+          accentWord="work"
           subtitle="Models on top, infrastructure underneath, and an interface so people can actually use it."
         />
 

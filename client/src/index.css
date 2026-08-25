@@ -9,13 +9,22 @@
 
   html {
     scroll-behavior: smooth;
-    /* Sticky nav is 72px tall — offset anchor targets so headings are not hidden. */
-    scroll-padding-top: 88px;
+    /* Sticky nav is ~72px tall - offset anchor targets so headings clear it. */
+    scroll-padding-top: 96px;
   }
 
   body {
     @apply bg-cream font-body text-plum antialiased;
     overflow-x: hidden;
+    /* Optical refinements that do most of the "premium" work for free. */
+    font-feature-settings: 'ss01', 'cv11', 'liga', 'kern';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-editorial;
   }
 
   /* The custom cursor replaces the native one on precise pointers only. */
@@ -29,12 +38,12 @@
 
   ::selection {
     background-color: #ffd6e8;
-    color: #4a1942;
+    color: #2a1024;
   }
 
-  /* Soft blush scrollbar */
+  /* Slim blush scrollbar */
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
   }
   ::-webkit-scrollbar-track {
     background: #fff8f3;
@@ -46,40 +55,63 @@
   }
 
   :focus-visible {
-    outline: 2px solid #ff9ec4;
+    outline: 2px solid #e0578f;
     outline-offset: 3px;
     border-radius: 8px;
   }
 }
 
 @layer components {
-  /* Glassmorphism card with a light pink tint. */
+  /*
+   * Glass card. Lower-contrast fill and a hairline ink border rather than a
+   * thick white one - the edge should be felt, not seen.
+   */
   .glass {
-    @apply rounded-blob border border-white/60 bg-white/55 shadow-petal backdrop-blur-xl;
+    @apply rounded-blob border border-white/70 bg-white/60 shadow-petal backdrop-blur-xl;
     background-image: linear-gradient(
-      135deg,
-      rgba(255, 214, 232, 0.42) 0%,
-      rgba(255, 255, 255, 0.55) 45%,
-      rgba(230, 215, 255, 0.38) 100%
+      140deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 246, 250, 0.55) 45%,
+      rgba(240, 233, 255, 0.45) 100%
     );
+    box-shadow:
+      0 1px 2px rgba(42, 16, 36, 0.04),
+      0 10px 30px -16px rgba(224, 87, 143, 0.3),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
   }
 
   .glass-soft {
-    @apply rounded-blob border border-white/50 bg-white/40 backdrop-blur-md;
+    @apply rounded-blob border border-white/60 bg-white/45 backdrop-blur-md;
   }
 
-  /* Gradient text used for names and section headings. */
+  /* Gradient text used for the name and section titles. */
   .text-gradient {
     @apply bg-gradient-petal bg-clip-text text-transparent;
+    background-size: 220% auto;
+  }
+
+  /* Deeper gradient for headings that need to hold their own as text. */
+  .text-gradient-ink {
+    @apply bg-gradient-ink bg-clip-text text-transparent;
     background-size: 200% auto;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-white/70 bg-white/70 px-3 py-1 text-xs font-medium tracking-wide text-plum/80 shadow-[0_4px_12px_-6px_rgba(255,158,196,0.7)];
+    @apply inline-flex items-center rounded-full border border-plum/10 bg-white/70 px-3 py-1 text-[11px] font-medium tracking-wide text-plum/70 backdrop-blur;
+  }
+
+  /* Small all-caps label used above section titles and inside cards. */
+  .label {
+    @apply font-body text-[11px] font-semibold uppercase tracking-label text-blush-deep;
   }
 
   .section-pad {
-    @apply mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 md:py-28;
+    @apply mx-auto w-full max-w-6xl px-5 py-28 sm:px-8 md:py-36;
+  }
+
+  /* Hairline rule that fades at both ends. */
+  .rule {
+    @apply h-px w-full bg-hairline;
   }
 }
 
@@ -88,9 +120,18 @@
     text-wrap: balance;
   }
 
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
   /* Organic blob mask used for decorative background shapes. */
   .blob-shape {
     border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  }
+
+  /* Fades the bottom edge of a scrolling strip. */
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
 }
 

@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Sparkle } from './Decor';
 import { fadeUp, staggerContainer } from '../lib/motion';
 
 type Props = {
@@ -7,63 +6,61 @@ type Props = {
   title: string;
   subtitle?: string;
   align?: 'center' | 'left';
+  /** Word to render in the gradient italic. Defaults to the last word. */
+  accentWord?: string;
 };
 
-/** Section heading with eyebrow label, gradient title and sparkle accents. */
+/**
+ * Section heading: numbered-feeling label, large serif title with a gradient
+ * accent word, and a hairline rule. Deliberately restrained - the ornament
+ * budget is spent on the cards, not here.
+ */
 export default function SectionHeading({
   eyebrow,
   title,
   subtitle,
   align = 'center',
+  accentWord,
 }: Props) {
   const centered = align === 'center';
 
+  // One word of the title carries the gradient italic; everything else is ink.
+  const words = title.split(' ');
+  const accentIndex = accentWord ? words.indexOf(accentWord) : words.length - 1;
+
   return (
     <motion.header
-      variants={staggerContainer(0.1)}
+      variants={staggerContainer(0.09)}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.4 }}
-      className={`relative mb-14 ${centered ? 'text-center' : 'text-left'}`}
+      className={`relative mb-16 ${centered ? 'text-center' : 'text-left'}`}
     >
-      <Sparkle
-        className={`-top-6 text-blush ${centered ? 'left-1/2 -translate-x-16' : '-left-6'}`}
-        size={16}
-      />
-      <Sparkle
-        className={`-top-2 text-lavender ${centered ? 'left-1/2 translate-x-14' : 'left-24'}`}
-        size={12}
-        delay={0.8}
-      />
-
-      <motion.p
+      <motion.div
         variants={fadeUp}
-        className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.35em] text-blush-deep"
+        className={`mb-5 flex items-center gap-3 ${centered ? 'justify-center' : ''}`}
       >
-        {eyebrow}
-      </motion.p>
+        <span className="h-px w-8 bg-blush" aria-hidden />
+        <p className="label">{eyebrow}</p>
+        <span className="h-px w-8 bg-blush" aria-hidden />
+      </motion.div>
 
       <motion.h2
         variants={fadeUp}
-        className="font-display text-4xl font-semibold tracking-wide text-plum sm:text-5xl"
+        className="text-balance font-display text-[2.5rem] font-semibold leading-[1.05] text-plum sm:text-5xl md:text-[3.5rem]"
       >
-        <span className="text-gradient">{title}</span>
+        {words.map((word, i) => (
+          <span key={`${word}-${i}`} className={i === accentIndex ? 'text-gradient-ink italic' : ''}>
+            {word}
+            {i < words.length - 1 ? ' ' : ''}
+          </span>
+        ))}
       </motion.h2>
-
-      {/* Small ornamental rule under the title */}
-      <motion.div
-        variants={fadeUp}
-        className={`mt-5 flex items-center gap-2 ${centered ? 'justify-center' : ''}`}
-      >
-        <span className="h-px w-10 bg-gradient-to-r from-transparent to-blush" />
-        <span className="h-1.5 w-1.5 rotate-45 bg-rose" />
-        <span className="h-px w-10 bg-gradient-to-l from-transparent to-lavender" />
-      </motion.div>
 
       {subtitle && (
         <motion.p
           variants={fadeUp}
-          className={`mt-5 max-w-2xl text-balance font-body text-base leading-relaxed text-plum/70 ${
+          className={`mt-6 max-w-2xl text-pretty font-body text-[15px] leading-[1.8] text-plum/60 ${
             centered ? 'mx-auto' : ''
           }`}
         >
