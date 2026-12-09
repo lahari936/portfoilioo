@@ -32,15 +32,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: 'Financial Agreement Extraction Pipeline',
-    blurb: 'Structured data out of dense financial agreement PDFs.',
-    details:
-      'Legal AI system that extracts structured fields from Investment, Credit, SPA and Security Agreement PDFs through a multi-stage AWS Step Functions pipeline: ingestion, structuring, enrichment, classification, then extraction and validation.',
-    tech: ['AWS Step Functions', 'Lambda', 'S3', 'LLM Extraction', 'Python'],
-    github: 'https://github.com/lahari936',
-    featured: true,
-  },
-  {
     title: 'TinyWorld-Nav',
     blurb: 'Knowledge distillation for indoor spatial understanding. B.Tech publication.',
     details:

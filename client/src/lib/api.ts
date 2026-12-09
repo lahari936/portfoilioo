@@ -11,6 +11,7 @@ const BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 export type ContactPayload = {
   name: string;
   email: string;
+  website?: string;
   message: string;
 };
 

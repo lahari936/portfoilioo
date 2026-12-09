@@ -54,7 +54,7 @@ try {
   // projects feed
   const projects = await (await fetch(`${BASE}/api/projects`)).json();
   assert.equal(projects.ok, true);
-  assert.ok(projects.projects.length >= 7, 'expected the full project list');
+  assert.ok(projects.projects.length >= 6, 'expected the full project list');
 
   const featured = await (await fetch(`${BASE}/api/projects?featured=true`)).json();
   assert.ok(

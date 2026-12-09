@@ -8,7 +8,7 @@ contact form that actually delivers email through a small Express API.
 
 ```
 portfolio/
-├── client/            React 18 + Vite + TypeScript + Tailwind + Framer Motion
+├── client/            React 18 + Vite + TypeScript + Framer Motion + Lenis
 │   ├── public/        favicon.svg, og.svg, resume.pdf
 │   └── src/
 │       ├── components/  Navbar, CustomCursor, Loader, SparkleField, Decor,
@@ -95,7 +95,7 @@ Secrets live only in `.env`, which is git-ignored. Nothing is hard-coded.
 | `POST` | `/api/contact` | `{ name, email, message }` → validates, rate-limits, emails `CONTACT_TO`. |
 
 `POST /api/contact` is rate-limited to **5 requests per IP per 15 minutes**; everything else to
-100 requests per minute. Input is validated with Zod on both sides, HTML-escaped before it enters
+100 requests per minute. Input is validated in the browser and with Zod on the server, HTML-escaped before it enters
 the email body, and a hidden honeypot field rejects the obvious bots. `helmet` sets the security
 headers and CORS is restricted to `CORS_ORIGINS`.
 
@@ -147,5 +147,5 @@ few seconds to wake the service.
 
 ## Stack
 
-React 18 · Vite 6 · TypeScript · Tailwind CSS 3 · Framer Motion 11 · lucide-react ·
-react-hook-form + Zod · Express 4 · Nodemailer · helmet · express-rate-limit
+React 18 · Vite 6 · TypeScript · Framer Motion 11 · Lenis ·
+Zod · Express 4 · Nodemailer · helmet · express-rate-limit
